@@ -1,0 +1,689 @@
+
+
+3. Using the provided sales dataset create an end-to-end interactive Sales Dashboard in 
+Power BI Desktop with these requirements. 
+a) Import Excel file; in Power Query, change date/quantity types, join Input and 
+Master on Product ID (Left Outer), remove redundant columns, create calculated 
+columns for Total Buying Price and Total Selling Price, then Close & Apply. 
+b) Add main title textbox 'Sales Dashboard' at top (large font size 24, bold, colored 
+background, shadow effect for professional appearance). 
+c) Create 4 formatted KPI Cards with titles enabled, borders/shadows: Total Sales 
+(Sum Total Selling Price), Total Profit (DAX: Profit = Selling - Buying), Profit 
+Percentage (Profit / Total Buying), Total Quantity (Sum Quantity). 
+d) Add 5 interactive slicers with titles, borders, shadows, no headers: Quarter 
+(dropdown), Payment Mode, Sales Type (Selling Type), Year (vertical list), Month 
+(vertical list) for dynamic filtering. 
+e) Build visuals with data labels, borders, shadows, consistent black text/dark theme: 
+Donut Chart (Total Selling Price by Selling Type), Donut (by Payment Mode), 
+Donut (by Product Device), Area Chart (Total Selling Price by Day), Treemap (by 
+Category). 
+Aim : 
+The main objective of this question is to create a complete, interactive Sales Dashboard in 
+Power BI Desktop using a sales dataset (likely consisting of at least two tables: an "Input" 
+transaction table and a "Master" product/reference table). It focuses on demonstrating end-to
+end skills including data import, transformation and merging in Power Query, DAX measure 
+creation for profit calculations, professional UI design with title and formatted elements, slicer
+based interactivity, and multiple chart types for sales analysis. The dashboard should support 
+dynamic filtering by time (Quarter, Year, Month), Payment Mode, and Sales Type, while 
+visualizing sales performance across dimensions like product device, category, payment mode, 
+and daily trends. The result should be saved as a .pbix file and prepared for explaining insights 
+or implementation challenges. 
+Steps to Solve the Question 
+Follow these structured steps to build the dashboard exactly as described. Assume the dataset 
+is an Excel file with two sheets/tables: 
+ Input (transactional data): likely columns like Date, Quantity, Product ID, Payment Mode, 
+Selling Type (or Sales Type), Selling Price (per unit), Buying Price (per unit or cost), etc. 
+ Master (product master): likely columns like Product ID, Product Device, Category, etc. 
+Step 1: Import Excel and Clean/Transform in Power Query (Part a) 
+1. Open Power BI Desktop → Get Data → Excel → Select the file → Load both sheets (Input 
+and Master) or the relevant tables. 
+2. Click Transform Data to open Power Query Editor. 
+3. Fix data types: 
+o Select date column(s) → Change Type → Date. 
+o Select Quantity → Change Type → Whole Number. 
+o Select price/cost columns (if present) → Change Type → Decimal Number or 
+Currency. 
+4. Join the tables: 
+o Select the Input query (left table). 
+o Go to Home → Merge Queries → Merge. 
+o Choose Master as the second table. 
+o Match on Product ID (select the column in both tables). 
+o Join Kind: Left Outer (keeps all rows from Input, adds matching Master data). 
+o Click OK → Expand the new merged column → Select desired columns from Master 
+(e.g., Product Device, Category) → Uncheck "Use original column name as prefix". 
+5. Remove redundant columns: Select and remove any unnecessary ones (e.g., duplicates, 
+temporary merge columns, irrelevant fields). 
+6. Create calculated columns (in Power Query): 
+o Total Buying Price: Add Column → Custom Column → Formula: [Quantity] * [Buying 
+Price] (or cost/unit column name) → Name it "Total Buying Price" → Change Type to 
+Decimal Number. 
+o Total Selling Price: Add Column → Custom Column → Formula: [Quantity] * [Selling 
+Price] (or unit selling price column) → Name it "Total Selling Price" → Change Type 
+to Decimal Number. 
+7. Click Close & Apply to load the model. 
+Step 2: Add Main Title (Part b) 
+1. On the report page, go to Insert → Text Box. 
+2. Enter text: Sales Dashboard. 
+3. Format: 
+o Font size: 24 
+o Bold: Yes 
+o Background color: Choose a professional color (e.g., dark blue/gray/black). 
+o Shadow effect: Format pane → Effects → Shadow → On. 
+o Center align and position at the top. 
+Step 3: Create 4 KPI Cards (Part c) 
+1. Create these measures in the Fields pane (Modeling tab or right-click table → New 
+measure): 
+o Total Sales = SUM('Input'[Total Selling Price]) (or table name after merge) 
+o Total Profit = SUM('Input'[Total Selling Price]) - SUM('Input'[Total Buying Price]) 
+o Profit Percentage = DIVIDE([Total Profit], SUM('Input'[Total Buying Price]), 0) 
+o Total Quantity = SUM('Input'[Quantity]) 
+2. Drag each measure to a separate Card visual. 
+3. Format each Card: 
+o Enable Title (e.g., "Total Sales", "Total Profit", etc.) 
+o Add borders and shadows (Format → General → Effects) 
+o Format values: Currency for sales/profit, Percentage for Profit Percentage, Whole 
+number for Quantity. 
+4. Arrange the 4 cards in a row below the title. 
+Step 4: Add 5 Interactive Slicers (Part d) 
+1. Create slicers: 
+o Quarter → Drag Date column → Hierarchy or extract Quarter → Set as Dropdown. 
+o Payment Mode → Drag Payment Mode → Vertical list or Dropdown. 
+o Sales Type (Selling Type) → Drag Selling Type column → Vertical list or Dropdown. 
+o Year → Extract Year from Date → Vertical list. 
+o Month → Extract Month from Date → Vertical list. 
+2. For each slicer: 
+o Add title (e.g., "Quarter", "Payment Mode"). 
+o Add borders and shadows (Format → General → Effects). 
+o Remove headers if specified (some interpret "no headers" as hide slicer header → 
+Format → Slicer header → Off). 
+3. Position slicers (e.g., left sidebar or top row) → They automatically filter all visuals. 
+Step 5: Build Visuals (Part e) 
+Apply a dark/professional theme first: View → Themes → Choose dark theme or custom 
+(black/gray background, white/light text). All visuals should have: 
+ Data labels: On 
+ Borders & shadows: Format → General → Effects 
+ Consistent black text where readable 
+1. Donut Chart – Total Selling Price by Selling Type: 
+o Donut visual → Legend: Selling Type → Values: Total Sales (measure) 
+2. Donut Chart – by Payment Mode: 
+o Donut → Legend: Payment Mode → Values: Total Sales 
+3. Donut Chart – by Product Device: 
+o Donut → Legend: Product Device → Values: Total Sales 
+4. Area Chart – Total Selling Price by Day: 
+o Area Chart → Axis: Date (use daily level or continuous date) → Values: Total Sales 
+o Format → X-axis → Type: Continuous (for smooth trend) 
+5. Treemap – by Category: 
+o Treemap → Group: Category → Values: Total Sales 
+Arrange visuals logically (e.g., donuts on left, area chart middle, treemap right/bottom). 
+Step 6: Final Checks, Save, and Prepare for Viva 
+ Test interactions: Select e.g., a specific Quarter or Payment Mode → Confirm KPIs and 
+visuals filter correctly. 
+ Ensure cross-filtering works (default in Power BI). 
+ Save: File → Save As → "SalesDashboard.pbix". 
+ Insights examples: 
+o Highest sales in a particular Selling Type or Payment Mode. 
+o Profit percentage trends across months/quarters. 
+o Product Device or Category driving most revenue. 
+ Challenges examples: 
+o Correctly handling Left Outer Join to avoid missing products. 
+o Ensuring date hierarchy works for Quarter/Month/Year slicers. 
+o Accurate DAX for Profit % (avoid divide-by-zero with DIVIDE function). 
+ 
+ 
+5. Using the provided Production Working Hours dataset create an interactive 
+Production Hours Analysis Dashboard in Power BI Desktop with these requirements . 
+a) Import Excel data sheet; verify no nulls/empty rows in Power Query, create 
+Weekday column as FORMAT(Starting Date, 'DDDD'), then Close & Apply. 
+b) Add main title textbox 'Production Working Hours Analysis Dashboard' (font size 
+24, bold, black/white text, centered with shadow or background). 
+c) Create 5 formatted KPI Cards with titles enabled, borders/shadows, custom 
+colors: Total Employees (COUNT Employee Name), Total Working Hours (SUM 
+Working Hours), Non-Working Hours (SUM Non-Working Hours), Planning 
+Hours (SUM Planning Hours), Overtime Hours (SUM Overtime Hours). 
+d) Add 5 interactive slicers with titles, borders, shadows, dropdown style, no headers: 
+Month (from Starting Date), Year (from Starting Date), Employee Name, Job 
+Title, Gender for dynamic filtering. 
+e) Build visuals with data labels, borders, shadows, consistent theme: Donut Chart 
+(Employees by Gender), Clustered Column (Amount Learned by City), Donut 
+(Working Hours by Weekday), Clustered Column (Working Hours & Planning 
+Hours by Division), Table (Job Title, Employee Name, Working Hours, Planning 
+Hours, Non-Working Hours, Overtime Hours, Starting/Ending Date with 
+conditional data bars on hours columns). 
+Aim  
+The main objective of this question is to develop an interactive Production Working Hours 
+Analysis Dashboard in Power BI Desktop using the provided Production Working Hours 
+dataset (typically an Excel file containing employee-level production data). It tests end-to-end 
+Power BI proficiency: data cleaning and enhancement in Power Query, professional layout 
+design with title and themed elements, KPI cards for workforce utilization metrics, multi
+dimensional slicers for filtering by time, employee, role, and demographics, and a variety of 
+visuals 
+to 
+analyze 
+working patterns, gender distribution, performance by 
+city/division/weekday, and detailed breakdowns. The dashboard should highlight insights into 
+productivity (e.g., overtime vs. planning hours, weekday efficiency), support dynamic 
+exploration, be saved as a .pbix file, and be ready for viva discussion on insights (e.g., gender 
+balance, division-wise hours) or challenges (e.g., handling dates, conditional formatting). 
+Steps to Solve the Question 
+Follow these step-by-step instructions to build the dashboard precisely as required. The dataset 
+(often from sources like colorstech.net or similar tutorials) typically includes columns such as: 
+Employee Name, Job Title, City, Gender, Division, Starting Date, Ending Date, Working 
+Hours, Planning Hours, Non-Working Hours, Overtime Hours, Rate (hourly pay), Amount 
+Earned/Budget, etc. 
+Step 1: Import and Prepare Data in Power Query (Part a) 
+1. Open Power BI Desktop → Get Data → Excel → Select the file → Choose the relevant sheet 
+→ Transform Data. 
+2. In Power Query Editor: 
+o Verify no nulls/empty rows: Go to Home → Remove Rows → Remove Blank Rows; 
+check key columns (e.g., Employee Name, Starting Date, Working Hours) for nulls → 
+Replace nulls with 0 for numeric fields (e.g., hours) or appropriate text if needed. 
+o Create Weekday column: Select Starting Date → Add Column → Date → Day → 
+Name of Day (or use Custom Column with formula: Date.DayOfWeekName([Starting 
+Date]) for full name like "Monday"). 
+ Ensure format is 'DDDD' equivalent (full weekday name): Use Format → 
+Date → Day Name if available. 
+o Fix data types if needed: Starting Date & Ending Date → Date; Hours columns & 
+Overtime → Decimal Number or Whole Number; Gender, Job Title, City, Division → 
+Text. 
+o Optional: Add Year and Month columns for slicers → Add Column → Date → Year 
+from Starting Date; Month → Month Name. 
+3. Click Close & Apply to load. 
+Step 2: Add Main Title (Part b) 
+1. On the report page: Insert → Text Box. 
+2. Enter: Production Working Hours Analysis Dashboard. 
+3. Format: 
+o Font size: 24 
+o Bold: Yes 
+o Text color: Black or White (choose based on theme/background contrast) 
+o Center align 
+o Add shadow (Format pane → Effects → Shadow) or apply a semi-transparent 
+background rectangle (Insert → Shapes → Rectangle behind text). 
+4. Position at the top center. 
+Step 3: Create 5 KPI Cards (Part c) 
+1. Create these measures (Modeling tab → New measure): 
+o Total Employees = DISTINCTCOUNT('Table'[Employee Name]) (or 
+COUNTROWS(SUMMARIZE(Table, [Employee Name]))) 
+o Total Working Hours = SUM('Table'[Working Hours]) 
+o Non-Working Hours = SUM('Table'[Non-Working Hours]) 
+o Planning Hours = SUM('Table'[Planning Hours]) 
+o Overtime Hours = SUM('Table'[Overtime Hours]) 
+2. Drag each measure to a separate Card visual. 
+3. Format each: 
+o Enable Title (e.g., "Total Employees", "Total Working Hours"). 
+o Add borders & shadows (Format → General → Effects). 
+o Custom colors: Use Format → Background/Data colors (e.g., blue for Working, red 
+for Overtime, green for Planning). 
+o Format values: Whole number or 2 decimals for hours. 
+4. Arrange in a row below the title. 
+Step 4: Add 5 Interactive Slicers (Part d) 
+1. Create slicers: 
+o Month: Drag Month (from Starting Date) → Dropdown style. 
+o Year: Drag Year (from Starting Date) → Dropdown. 
+o Employee Name: Drag Employee Name → Dropdown. 
+o Job Title: Drag Job Title → Dropdown. 
+o Gender: Drag Gender → Dropdown. 
+2. For each slicer: 
+o Add title (e.g., "Select Month"). 
+o Borders & shadows (Format → General → Effects). 
+o Dropdown style; hide headers if interpreted as "no headers" (Format → Slicer 
+header → Off). 
+3. Position (e.g., left sidebar) → They filter all visuals/KPIs by default. 
+Step 5: Build Visuals (Part e) 
+Apply a consistent professional theme (View → Themes → e.g., "Default" or dark/light 
+corporate). Enable data labels, borders, shadows on all visuals (Format → General → 
+Effects). 
+1. Donut Chart – Employees by Gender: 
+o Donut → Legend: Gender → Values: Total Employees (measure). 
+2. Clustered Column – Amount Learned by City: 
+o Likely typo/misnomer; interpret as "Amount Earned" or "Budget/Amount" by City 
+(common in such datasets). 
+o Clustered Column → Axis: City → Values: SUM(Amount Earned) or related budget 
+column. 
+3. Donut – Working Hours by Weekday: 
+o Donut → Legend: Weekday → Values: Total Working Hours. 
+4. Clustered Column – Working Hours & Planning Hours by Division: 
+o Clustered Column → Axis: Division → Values: Total Working Hours + Planning Hours 
+(two series). 
+5. Table – Detailed Breakdown: 
+o Table or Matrix visual. 
+o Columns/Fields: Job Title, Employee Name, Working Hours, Planning Hours, Non
+Working Hours, Overtime Hours, Starting Date, Ending Date. 
+o Add conditional formatting: Select hours columns → Format → Conditional 
+formatting → Data bars (e.g., green for higher values). 
+o Enable totals if needed. 
+Arrange visuals: KPIs top, slicers left, donuts/columns center, table bottom for details. 
+Step 6: Final Checks, Save, and Prepare for Viva 
+ Test: Filter by Gender (e.g., "Male"), Month, or Job Title → Verify KPIs update and visuals 
+reflect (e.g., higher overtime in certain divisions). 
+ Ensure cross-filtering and theme consistency. 
+ Save: File → Save As → "ProductionHoursAnalysisDashboard.pbix". 
+ Insights examples: 
+o "Significant overtime in specific divisions/cities; weekdays like Monday/Friday show 
+lower planning adherence; gender distribution may reveal imbalances in certain job 
+titles." 
+ Challenges examples: 
+o Ensuring Weekday column uses correct full name format; handling potential 
+duplicates in Employee Name; applying data bars effectively in table for quick visual 
+comparison. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+6. Using the provided E-commerce Sales dataset create an interactive E-commerce Sales 
+Dashboard in Power BI Desktop with these requirements. 
+a) Import E-commerce Excel and State logistics CSV; in Model view, relate State 
+columns (one-to-many), create Calendar table via DAX with Year/Month/Day, 
+relate to Order Date, then apply changes. 
+b) Add main title textbox 'E-commerce Sales Dashboard' at top (font size 24, bold, 
+white text, centered with shadow or background for emphasis). 
+c) Create 5 formatted KPI Cards with titles enabled, white text, borders/shadows, 
+custom backgrounds: Total Customers (DISTINCTCOUNT Customer ID), Total 
+Sales (SUM Sales per Order), Total Profit (SUM Profit), Total Quantity (SUM 
+Order Quantity), Total States (DISTINCTCOUNT State). 
+d) Add 4 interactive slicers with titles, white borders/shadows, dropdown style 
+mostly: State, Product Name, Delivery Status (no title), Customer Segment for 
+dynamic cross-filtering of visuals and cards. 
+e) Build visuals with white data labels, borders, shadows, consistent dark/white 
+theme: Table (Category with YTD Sales, PYTD Sales, Year over Year, Sales Icon 
+via DAX), Bar Chart (Top 5 Products by Total Sales, Top N filter), Map Visual 
+(Sales by State using lat/long bubbles, Region legend), Donut Chart (Sales by 
+Shipment Type), Bar Chart (Bottom 5 Products by Total Sales, Bottom N filter). 
+Aim : 
+The core aim of this question is to construct a comprehensive, interactive E-commerce Sales 
+Dashboard in Power BI Desktop by integrating two data sources: an main E-commerce Sales 
+Excel file (containing transactional data like orders, customers, products, sales, profit, etc.) and 
+a supplementary State logistics CSV (likely containing state-level details such as State name, 
+possibly lat/long coordinates for mapping, logistics info, or region groupings). The focus is on 
+data modeling (relationships and a DAX Calendar table for time intelligence), professional UI 
+elements (title, themed KPIs and slicers), and advanced visuals including time-based 
+comparisons (YTD vs. PYTD, YoY), geographic mapping, product performance rankings 
+(top/bottom), and shipment analysis. This demonstrates skills in multi-source data integration, 
+DAX for calculations/measures/icons, geographic visualization, dynamic filtering, and dark
+themed reporting. The dashboard must be saved as a .pbix file and prepared for viva 
+explanation of insights (e.g., regional sales patterns, top products, YoY growth) or challenges 
+(e.g., relationship setup, handling logistics data, creating conditional icons). 
+Steps to Solve the Question 
+Follow these step-by-step instructions to build the dashboard as specified. Assume the E
+commerce Excel has columns like: Order Date, Customer ID, Customer Segment, Product 
+Name, Category, Sales (or Sales per Order), Profit, Order Quantity, State, Shipment Type (or 
+Ship Mode), Delivery Status, etc. The State logistics CSV likely has State, possibly Latitude, 
+Longitude (for map bubbles), Region, or logistics metrics. 
+Step 1: Import Data, Model Relationships, and Create Calendar Table (Part a) 
+1. Open Power BI Desktop → Get Data → Excel → Import the E-commerce sales file (select 
+relevant sheet/table). 
+2. Get Data → Text/CSV → Import the State logistics CSV. 
+3. In Model view (left sidebar icon): 
+o Relate the two tables: Drag State from E-commerce table (many side) to State in 
+State logistics table (one side) → Set relationship as One-to-Many (State logistics → 
+E-commerce), single direction cross-filter. 
+o Ensure cardinality is correct (1:*); activate if needed. 
+4. Create Calendar table via DAX (Modeling tab → New table): 
+text 
+Calendar =  
+VAR MinDate = MIN('E-commerce'[Order Date]) 
+VAR MaxDate = MAX('E-commerce'[Order Date]) 
+RETURN 
+ADDCOLUMNS( 
+CALENDAR(MinDate, MaxDate), 
+"Year", YEAR([Date]), 
+"Month", FORMAT([Date], "MMMM"), 
+"Month Number", MONTH([Date]), 
+"Day", DAY([Date]), 
+"Year-Month", FORMAT([Date], "YYYY-MM"), 
+"Quarter", "Q" & FORMAT([Date], "Q") 
+) 
+o Mark as Date table: Right-click Calendar table → Mark as date table → Select [Date] 
+column. 
+5. Relate Calendar[Date] to E-commerce[Order Date] (Many-to-One, single direction from 
+Calendar to fact). 
+6. Click Apply changes (if prompted) or just proceed. 
+Step 2: Add Main Title (Part b) 
+1. On the report page: Insert → Text Box. 
+2. Type: E-commerce Sales Dashboard. 
+3. Format: 
+o Font size: 24 
+o Bold: Yes 
+o Text color: White 
+o Center align 
+o Add shadow (Format pane → Effects → Shadow) or dark semi-transparent 
+background for emphasis. 
+4. Position at the top center. 
+Step 3: Create 5 KPI Cards (Part c) 
+1. Create these measures (Modeling → New measure): 
+o Total Customers = DISTINCTCOUNT('E-commerce'[Customer ID]) 
+o Total Sales = SUM('E-commerce'[Sales per Order]) (or SUM(Sales) if column named 
+Sales) 
+o Total Profit = SUM('E-commerce'[Profit]) 
+o Total Quantity = SUM('E-commerce'[Order Quantity]) 
+o Total States = DISTINCTCOUNT('E-commerce'[State]) 
+2. Drag each to a Card visual. 
+3. Format each Card: 
+o Enable Title (e.g., "Total Customers"). 
+o White text (Data label color). 
+o Borders & shadows (Format → General → Effects). 
+o Custom backgrounds (e.g., dark blue/green/teal via Background). 
+o Currency formatting for Sales/Profit, whole numbers for others. 
+4. Arrange in a row below the title. 
+Step 4: Add 4 Interactive Slicers (Part d) 
+1. Create slicers: 
+o State: Drag State → Dropdown style. 
+o Product Name: Drag Product Name → Dropdown (or search-enabled). 
+o Delivery Status: Drag Delivery Status → List or Dropdown (no title: Format → Slicer 
+header → Off). 
+o Customer Segment: Drag Customer Segment → Dropdown. 
+2. For each (except Delivery Status title): 
+o Add title (e.g., "Select State"). 
+o White borders & shadows (Format → General → Effects). 
+o Dropdown style mostly. 
+3. Position (e.g., left sidebar or top) → They cross-filter all visuals and KPIs. 
+Step 5: Build Visuals (Part e) 
+Apply a consistent dark/white theme: View → Themes → Choose dark theme (or custom: 
+dark background, white text/labels). Enable white data labels, borders, shadows on all 
+visuals. 
+1. Table – Category with YTD Sales, PYTD Sales, YoY, Sales Icon: 
+o Matrix or Table visual. 
+o Rows: Category 
+o Values: Create DAX measures: 
+ YTD Sales = TOTALYTD([Total Sales], 'Calendar'[Date]) 
+ PYTD Sales = CALCULATE([YTD Sales], 
+SAMEPERIODLASTYEAR('Calendar'[Date])) 
+ Year over Year = DIVIDE([YTD Sales] - [PYTD Sales], [PYTD Sales]) 
+ Sales Icon = SWITCH( TRUE(), [Year over Year] > 0.1, "↑ Strong Growth", 
+[Year over Year] > 0, "↑ Growth", [Year over Year] < -0.1, "↓ Decline", "→ 
+Stable" ) 
+o Add conditional formatting on YoY (e.g., icons or colors); show Sales Icon as text or 
+conditional icon set. 
+2. Bar Chart – Top 5 Products by Total Sales: 
+o Bar/Column Chart → Axis: Product Name → Values: Total Sales 
+o Filters pane: Top N → Top 5 by Total Sales (show items). 
+3. Map Visual – Sales by State: 
+o Map (or Filled Map/Bubble Map) → Location: State (or use lat/long from State 
+logistics if present: Latitude → Latitude, Longitude → Longitude) 
+o Size: Total Sales 
+o Legend/Color: Region (if available in logistics CSV) or State 
+o Use bubbles for proportional sizing. 
+4. Donut Chart – Sales by Shipment Type: 
+o Donut → Legend: Shipment Type → Values: Total Sales 
+5. Bar Chart – Bottom 5 Products by Total Sales: 
+o Similar to Top 5 → Filters pane: Bottom N → Bottom 5 by Total Sales. 
+Arrange: KPIs top, slicers left, map prominent center, table and charts around. 
+Step 6: Final Checks, Save, and Prepare for Viva 
+ Test: Filter by State or Segment → Confirm map zooms, KPIs update, YoY changes. 
+ Ensure relationships enable proper time intelligence and geography. 
+ Save: File → Save As → "EcommerceSalesDashboard.pbix". 
+ Insights examples: 
+o "Top products drive majority of sales; certain states show high bubble size indicating 
+logistics importance; positive YoY in key categories." 
+ Challenges examples: 
+o Correct one-to-many relationship to avoid duplication; Accurate Calendar relation 
+for YTD/PYTD; Sourcing/matching lat/long for map bubbles. 
+
+
+
+
+7. "Using the provided Zepto E-commerce dataset ,create an interactive Zepto Analysis 
+Dashboard in Power BI Desktop with these requirements. 
+a) Import Excel data into Power BI; in Power Query, handle null values, remove 
+extra columns, create calculated column for Total Revenue as Discounted Selling 
+Price * Quantity, then Close & Apply. 
+b) Add main title textbox 'Zepto Analysis Dashboard' at top (font size 28, white text, 
+bold, centered, with white border and shadow effect). 
+c) Create 5 formatted KPI Cards with titles enabled, white text/borders/shadows, 
+custom backgrounds: Total Revenue (Sum), Total Products Sold (Sum Quantity), 
+Average Discount Price (Average), Average Selling Price (Average), Number of 
+Out-of-Stock Items (DAX measure: CALCULATE(COUNTROWS(Table), 
+OutOfStock = TRUE)). 
+d) Add 2 interactive slicers with titles, white borders/shadows, dropdown style, 
+header disabled: Category and Product Name for dynamic filtering across all 
+visuals and cards. 
+e) Build visuals with white data labels, white borders/shadows, consistent dark 
+theme: Column Chart (Total Quantity by Category), Donut Chart (Number of 
+Out-of-Stock Items by Category), Area Chart (MRP by Discounted Selling Price), 
+Column Chart (Total Revenue by Category), Bar Chart (Top 10 Products by 
+Quantity using Top N filter). 
+ZEPTO Analysis Using SQL Server 
+1) Find the Total Revenue Generated. 2) Find the Total Discount Given.3) 
+Find the Average Discount % for Snacks Category.4) Find the Category 
+with Highest Revenue.5) Find the Top 3 Products by Discount %.6) Find 
+the Product with Highest Total Revenue.7) Find the Average MRP per 
+Category.8) Find the Total Quantity Sold per Category. 
+Aim of the Question 
+The primary aim of the question is to perform a comprehensive analysis of the Zepto E
+commerce dataset using two complementary tools: Power BI Desktop for creating an 
+interactive dashboard to visualize sales performance, revenue, discounts, quantity sold, and 
+stock status with dynamic filtering, and SQL Server for executing targeted queries to extract 
+aggregated insights such as total revenue, discounts, category-wise averages, top products, and 
+quantity distributions. This dual approach demonstrates skills in data visualization, interactive 
+reporting, and SQL-based data querying, enabling users to derive actionable business insights 
+(e.g., identifying high-revenue categories, discount impacts, or out-of-stock issues) from e
+commerce data. 
+Steps to Solve the Question 
+The solution is divided into two parts: (1) Building the Power BI Dashboard, and (2) Writing 
+SQL Queries for Analysis. Assume the dataset is an Excel file named "ZeptoEcommerce.xlsx" 
+(or similar) with columns like Category, Product Name, Quantity, MRP (Maximum Retail 
+Price), Discounted Selling Price, OutOfStock (TRUE/FALSE or 1/0). If needed, derive 
+Discount = MRP - Discounted Selling Price, Discount % = (Discount / MRP) * 100. For SQL, 
+assume the data is loaded into a SQL Server table named [ZeptoSales]. 
+Step 1: Import and Transform Data (Part a) 
+1. Open Power BI Desktop → Get Data → Excel → Select "ZeptoEcommerce.xlsx" → Choose 
+the relevant sheet → Transform Data to open Power Query Editor. 
+2. Handle null values: Select columns (e.g., Quantity, Discounted Selling Price) → Replace 
+Values → Replace nulls with 0 for numerics or "Unknown" for text. 
+3. Remove extra columns: Identify and remove redundant ones (e.g., any unnamed or 
+duplicate columns) → Select column → Right-click → Remove. 
+4. Create calculated column for Total Revenue: Add Column → Custom Column → Formula: 
+[Discounted Selling Price] * [Quantity] → Name it "Total Revenue" → Change Type to 
+Decimal Number or Currency. 
+5. Fix data types: Quantity → Whole Number; MRP, Discounted Selling Price → Decimal 
+Number; OutOfStock → Boolean; Category, Product Name → Text. 
+6. Click Close & Apply to load. 
+Step 2: Add Main Title (Part b) 
+1. Insert → Text Box. 
+2. Type: Zepto Analysis Dashboard. 
+3. Format: Font size 28, white text, bold, centered. 
+4. Add white border and shadow: Format pane → Border (white color) → Effects → Shadow 
+(on). 
+5. Position at the top center. 
+Step 3: Create 5 KPI Cards (Part c) 
+1. Create measures (Modeling → New measure): 
+o Total Revenue = SUM('Zepto'[Total Revenue]) 
+o Total Products Sold = SUM('Zepto'[Quantity]) 
+o Average Discount Price = AVERAGE('Zepto'[Discounted Selling Price]) 
+o Average Selling Price = AVERAGE('Zepto'[Discounted Selling Price]) (or MRP if 
+intended as original price) 
+o Number of Out-of-Stock Items = CALCULATE(COUNTROWS('Zepto'), 
+'Zepto'[OutOfStock] = TRUE) 
+2. Drag each measure to a Card visual. 
+3. Format: Enable titles (e.g., "Total Revenue"); white text/borders/shadows (Format → Data 
+label color white, General → Effects); custom backgrounds (e.g., dark gray/blue via 
+Background). 
+4. Arrange in a row below the title. 
+Step 4: Add 2 Interactive Slicers (Part d) 
+1. Create slicers: 
+o Category: Drag Category → Dropdown style. 
+o Product Name: Drag Product Name → Dropdown style. 
+2. Format: Add titles (e.g., "Select Category"); white borders/shadows (Format → General → 
+Effects); disable header (Format → Slicer header → Off). 
+3. Position on the left or top → They filter all visuals and KPIs dynamically. 
+Step 5: Build Visuals (Part e) 
+Apply a consistent dark theme: View → Themes → Select dark theme. Enable white data 
+labels, white borders/shadows on all visuals (Format → Data labels → Color white; General 
+→ Effects). 
+1. Column Chart – Total Quantity by Category: Column Chart → Axis: Category → Values: Total 
+Products Sold. 
+2. Donut Chart – Number of Out-of-Stock Items by Category: Donut → Legend: Category → 
+Values: Number of Out-of-Stock Items. 
+3. Area Chart – MRP by Discounted Selling Price: Area Chart → Axis: Product Name or 
+Category → Values: SUM(MRP) + SUM(Discounted Selling Price) (two lines/areas for 
+comparison). 
+4. Column Chart – Total Revenue by Category: Column Chart → Axis: Category → Values: Total 
+Revenue. 
+5. Bar Chart – Top 10 Products by Quantity: Bar Chart → Axis: Product Name → Values: Total 
+Products Sold → Filters pane: Top N → Top 10 by Total Products Sold. 
+Step 6: Finalize and Save 
+ Test: Select a Category (e.g., "Snacks") → Verify KPIs and visuals update. 
+ Apply dark theme consistency; ensure interactions work. 
+ Save: File → Save As → "ZeptoAnalysisDashboard.pbix". 
+ Insights for viva: "Snacks category may show highest revenue; out-of-stock items highlight 
+supply issues; top products drive bulk quantity." 
+Part 2: Zepto Analysis Using SQL Server (Queries 1-8) 
+Assume the data is in a SQL Server table named [ZeptoSales] with columns: Category, 
+ProductName, Quantity, MRP, DiscountedSellingPrice, OutOfStock. Derive TotalRevenue = 
+DiscountedSellingPrice * Quantity, Discount = MRP - DiscountedSellingPrice, 
+DiscountPercent = (Discount / MRP) * 100. Execute these queries in SQL Server 
+Management Studio (SSMS) after importing the Excel data via Import Wizard or SSIS. 
+1. Find the Total Revenue Generated: 
+text 
+SELECT SUM(DiscountedSellingPrice * Quantity) AS TotalRevenue 
+FROM ZeptoSales; 
+2. Find the Total Discount Given: 
+text 
+SELECT SUM((MRP - DiscountedSellingPrice) * Quantity) AS 
+TotalDiscount 
+FROM ZeptoSales; 
+3. Find the Average Discount % for Snacks Category: 
+text 
+SELECT AVG(((MRP - DiscountedSellingPrice) / MRP) * 100) AS 
+AvgDiscountPercent 
+FROM ZeptoSales 
+WHERE Category = 'Snacks'; 
+4. Find the Category with Highest Revenue: 
+text 
+SELECT TOP 1 Category, SUM(DiscountedSellingPrice * Quantity) AS 
+TotalRevenue 
+FROM ZeptoSales 
+GROUP BY Category 
+ORDER BY TotalRevenue DESC; 
+5. Find the Top 3 Products by Discount %: 
+text 
+SELECT TOP 3 ProductName, AVG(((MRP - DiscountedSellingPrice) / MRP) 
+* 100) AS DiscountPercent 
+FROM ZeptoSales 
+GROUP BY ProductName 
+ORDER BY DiscountPercent DESC; 
+6. Find the Product with Highest Total Revenue: 
+text 
+SELECT TOP 1 ProductName, SUM(DiscountedSellingPrice * Quantity) AS 
+TotalRevenue 
+FROM ZeptoSales 
+GROUP BY ProductName 
+ORDER BY TotalRevenue DESC; 
+7. Find the Average MRP per Category: 
+text 
+SELECT Category, AVG(MRP) AS AvgMRP 
+FROM ZeptoSales 
+GROUP BY Category; 
+8. Find the Total Quantity Sold per Category: 
+text 
+SELECT Category, SUM(Quantity) AS TotalQuantitySold 
+FROM ZeptoSales 
+GROUP BY Category; 
+If the dataset file is provided (e.g., via attachment), use tools like code_execution in Python 
+(with pandas) to verify structures or aggregates before finalizing queries. For example, to 
+inspect: import pandas as pd; df = pd.read_excel('ZeptoEcommerce.xlsx'); print(df.head()). 
+
+
+
+ 
+ 
+9 a. Setting Up and Basic Commands - Initialize a new Git repository in a directory. 
+Create a new file and add it to the staging area and commit the changes with an 
+appropriate commit message.  
+b. Creating and Managing Branches - Create a new branch named "feature-branch." 
+Switch to the "master" branch. Merge the "feature-branch" into "master." 
+Aim : 
+The primary aim of this question (split into parts 9a and 9b) is to assess and demonstrate 
+fundamental Git version control skills at a beginner/intermediate level. It focuses on. 
+ Understanding how to set up a new local Git repository from scratch. 
+ Performing basic version control operations: creating files, staging changes, committing them 
+with meaningful messages. 
+ Learning branching concepts: creating a new branch for isolated development (e.g., a feature), 
+switching between branches, and merging changes back into the main branch (here called 
+"master"). 
+This is a classic hands-on exercise used in Git tutorials, interviews, certifications (e.g., Git 
+basics modules), or coursework to ensure the user can: 
+ Initialize and work with a local repo. 
+ Use the core workflow of add → commit. 
+ Manage branches safely (create → work → merge). 
+It emphasizes safe, standard practices and prepares for real-world collaborative development. 
+Steps to Solve  
+Follow these exact step-by-step commands in your terminal (Git Bash, Command Prompt, 
+PowerShell, or any shell with Git installed). Assume you are starting in an empty folder. 
+Part a: Setting Up and Basic Commands 
+git init 
+echo "Hello, this is my first file" > file1.txt 
+git add file1.txt 
+git commit -m "Initial commit: Add file1.txt with greeting message" 
+Part b: Creating and Managing Branches 
+git branch feature-branch 
+git checkout feature-branch 
+# Make changes... 
+echo "This is a new feature added" >> file1.txt 
+git add file1.txt 
+git commit -m "Add feature description to file1.txt" 
+git checkout master 
+git merge feature-branch 
+
+
+
+10. a Creating and Managing Branches - Write the commands to stash your changes, 
+switch branches, and then apply the stashed changes. 
+b. Collaboration and Remote Repositories - Clone a remote Git repository to your 
+local machine. 
+Aim : 
+The aim of this question (parts a and b) is to evaluate and reinforce practical knowledge of 
+Git's intermediate workflow features, specifically: 
+ Part a: Handling unfinished or in-progress work when you need to switch contexts 
+(e.g., to fix a bug on another branch or pull updates). It teaches stashing as a 
+temporary shelving mechanism — saving uncommitted changes (both staged and 
+unstaged), switching branches cleanly, and later restoring those changes. This is a 
+very common real-world scenario in development to avoid committing half-done 
+work or creating messy commits. 
+ Part b: Understanding how to obtain an existing project from a remote location (e.g., 
+GitHub, GitLab, company server) to start working locally. Cloning is the standard 
+first step for collaboration, contributing to open-source, or setting up a new 
+development environment. 
+1. Make some changes in your working directory that you don’t want to commit yet   
+(edit files, create new files, etc.) 
+2. Check the current status to confirm you have uncommitted changes   
+git status   
+3. Stash all your current changes (both staged and unstaged)   
+git stash push -m "WIP: unfinished feature X changes" 
+→ Your working directory and index become clean 
+4. Switch to the branch where you need to work now   
+git checkout main 
+(or `git switch main`) 
+5. Do your work on the target branch (e.g., fix a bug, pull updates, commit something)   
+example: 
+git pull 
+make changes → git add . → git commit -m "Fix critical bug" 
+6. When ready, switch back to your original branch and restore the stashed changes   
+git checkout feature-branch 
+git stash pop 
+→ Your previous changes are now back in your working directory 
+Part b: Clone a remote Git repository to your local machine   
+1. Find/copy the repository URL you want to clone   
+Examples:   - HTTPS: `https://github.com/username/repo-name.git`   - SSH:   `git@github.com:username/repo-name.git` 
+2. Open your terminal and navigate to the folder where you want the project to be saved   
+cd ~/projects 
+(or any preferred location) 
+3. Run the clone command with the repository URL   
+git clone https://github.com/username/repo-name.git 
+→ This creates a new folder named `repo-name` with all files and history 
+4. (Optional but recommended) Change into the newly cloned folder   
+cd repo-name 
+5. Verify that the clone was successful   
+git remote -v 
+→ You should see `origin` pointing to your cloned URL (fetch and push) 
+6. Check the default branch and recent commits to confirm everything downloaded correctly   
+``` 
+git branch 
+git log --oneline -5 
